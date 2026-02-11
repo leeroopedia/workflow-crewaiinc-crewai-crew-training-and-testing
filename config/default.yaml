@@ -1,0 +1,75 @@
+# Crew Training and Testing Configuration
+# =========================================
+
+# --- Crew Settings ---
+crew:
+  name: "research_crew"
+  process: "sequential"      # "sequential" or "hierarchical"
+  verbose: true
+  memory: true
+  cache: true
+
+# --- Agent Definitions ---
+agents:
+  researcher:
+    role: "Senior Research Analyst"
+    goal: "Conduct thorough research and provide detailed, accurate findings on the given topic"
+    backstory: >
+      You are an experienced research analyst with expertise in gathering,
+      synthesizing, and presenting information from multiple sources.
+      You are meticulous about accuracy and always cite your reasoning.
+    llm: "gpt-4o-mini"
+    allow_delegation: false
+
+  writer:
+    role: "Content Writer"
+    goal: "Transform research findings into clear, well-structured written content"
+    backstory: >
+      You are a skilled writer who excels at turning complex research
+      into accessible, engaging content. You focus on clarity, structure,
+      and ensuring the key insights are communicated effectively.
+    llm: "gpt-4o-mini"
+    allow_delegation: false
+
+# --- Task Definitions ---
+tasks:
+  research_task:
+    description: >
+      Research the topic: {topic}.
+      Provide a comprehensive analysis including key facts, recent developments,
+      and notable perspectives. Focus on accuracy and depth.
+    expected_output: >
+      A detailed research report with key findings, supporting evidence,
+      and analysis of the topic organized in clear sections.
+    agent: "researcher"
+
+  writing_task:
+    description: >
+      Using the research findings, write a well-structured article about {topic}.
+      The article should be informative, engaging, and accessible to a general audience.
+    expected_output: >
+      A polished article of 500-800 words with a clear introduction,
+      well-organized body sections, and a conclusion summarizing key takeaways.
+    agent: "writer"
+
+# --- Training Settings ---
+training:
+  n_iterations: 3
+  filename: "trained_agents_data.pkl"
+  inputs:
+    topic: "The impact of AI agents on software development workflows"
+
+# --- Testing Settings ---
+testing:
+  n_iterations: 3
+  eval_llm: "gpt-4o"
+  inputs:
+    topic: "The impact of AI agents on software development workflows"
+
+# --- Replay Settings ---
+replay:
+  # task_id is obtained from previous execution logs
+  # Uncomment and set to replay a specific task:
+  # task_id: "your-task-id-here"
+  inputs:
+    topic: "The impact of AI agents on software development workflows"
